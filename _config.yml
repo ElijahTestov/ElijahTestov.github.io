@@ -8,7 +8,7 @@ title                    : "Пешкова Оксана Александровн
 title_separator          : "-"
 name                     : &name "Пешкова Оксана Александровна"
 description              : &description "Персональный сайт учителя английского языка МБОУ СОШ №62 г. Курска"
-url                      : "https://elijahtestov.github.io"
+url                      : "https://peshkova-oksana.netlify.app"
 baseurl                  : ""
 repository               : "ElijahTestov/ElijahTestov.github.io"
 
