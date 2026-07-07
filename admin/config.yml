@@ -3,7 +3,7 @@ backend:
   repo: "ElijahTestov/ElijahTestov.github.io"
   branch: main
   auth_type: pkce
-  app_id: "Iv23lilEbLUy178Dgp4V"
+  app_id: "Ov23lip0sfOHIga42FV2"
 
 media_folder: "images"
 public_folder: "/images"
