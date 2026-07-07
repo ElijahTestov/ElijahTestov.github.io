@@ -1,9 +1,6 @@
 backend:
-  name: github
-  repo: "ElijahTestov/ElijahTestov.github.io"
+  name: git-gateway
   branch: main
-  auth_type: pkce
-  app_id: "Ov23lip0sfOHIga42FV2"
 
 media_folder: "images"
 public_folder: "/images"
