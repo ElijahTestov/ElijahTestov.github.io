@@ -1,0 +1,16 @@
+---
+layout: archive
+title: "Достижения"
+permalink: /achievements/
+author_profile: true
+---
+
+{% include base_path %}
+
+{% if site.achievements.size > 0 %}
+  {% for post in site.achievements reversed %}
+    {% include archive-single.html %}
+  {% endfor %}
+{% else %}
+  <p>Раздел пополняется. Скоро здесь появятся грамоты, дипломы и достижения.</p>
+{% endif %}

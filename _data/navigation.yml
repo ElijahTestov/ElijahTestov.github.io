@@ -1,0 +1,15 @@
+main:
+  - title: "Обо мне"
+    url: /
+
+  - title: "Достижения"
+    url: /achievements/
+
+  - title: "Материалы"
+    url: /materials/
+
+  - title: "Портфолио"
+    url: /portfolio/
+
+  - title: "Блог"
+    url: /year-archive/

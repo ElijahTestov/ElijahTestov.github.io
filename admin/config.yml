@@ -1,0 +1,115 @@
+backend:
+  name: github
+  repo: "ElijahTestov/ElijahTestov.github.io"
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+locale: "ru"
+
+slug:
+  encoding: "unicode"
+  clean_accents: false
+
+collections:
+  # ==================
+  # БЛОГ (Новости)
+  # ==================
+  - name: "posts"
+    label: "Блог / Новости"
+    label_singular: "Запись"
+    folder: "_posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Заголовок", name: "title", widget: "string" }
+      - { label: "Дата", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "Ссылка", name: "permalink", widget: "string", required: false, hint: "Оставьте пустым для автогенерации" }
+      - { label: "Теги", name: "tags", widget: "list", required: false, hint: "Через запятую: новости, уроки, мероприятия" }
+      - { label: "Изображение", name: "header", widget: "object", required: false, collapsed: true, fields: [
+          { label: "Картинка-баннер", name: "teaser", widget: "image", required: false }
+        ]}
+      - { label: "Текст", name: "body", widget: "markdown" }
+
+  # ==================
+  # ДОСТИЖЕНИЯ
+  # ==================
+  - name: "achievements"
+    label: "Достижения"
+    label_singular: "Достижение"
+    folder: "_achievements"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Название", name: "title", widget: "string", hint: "Например: Грамота за участие в конкурсе" }
+      - { label: "Дата", name: "date", widget: "datetime", format: "YYYY-MM-DD", required: false }
+      - { label: "Изображение (скан грамоты/диплома)", name: "header", widget: "object", required: false, collapsed: true, fields: [
+          { label: "Изображение", name: "teaser", widget: "image", required: false }
+        ]}
+      - { label: "Описание", name: "body", widget: "markdown", required: false }
+
+  # ==================
+  # МЕТОДИЧЕСКИЕ МАТЕРИАЛЫ
+  # ==================
+  - name: "materials"
+    label: "Методические материалы"
+    label_singular: "Материал"
+    folder: "_materials"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Название", name: "title", widget: "string" }
+      - { label: "Тип", name: "type", widget: "select", options: ["Урок", "Презентация", "Рабочая программа", "Тест", "Другое"], required: false }
+      - { label: "Класс", name: "class", widget: "string", required: false, hint: "Например: 5 класс" }
+      - { label: "Файл (PDF, DOC и т.п.)", name: "file", widget: "file", required: false }
+      - { label: "Описание", name: "body", widget: "markdown", required: false }
+
+  # ==================
+  # ПОРТФОЛИО (Фотогалерея)
+  # ==================
+  - name: "portfolio"
+    label: "Портфолио / Фото"
+    label_singular: "Запись"
+    folder: "_portfolio"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Название", name: "title", widget: "string", hint: "Например: День учителя 2025" }
+      - { label: "Дата", name: "date", widget: "datetime", format: "YYYY-MM-DD", required: false }
+      - { label: "Обложка", name: "header", widget: "object", required: false, collapsed: true, fields: [
+          { label: "Изображение", name: "teaser", widget: "image", required: false }
+        ]}
+      - { label: "Описание и фотографии", name: "body", widget: "markdown", hint: "Вставляйте фото через кнопку + в редакторе" }
+
+  # ==================
+  # СТРАНИЦЫ
+  # ==================
+  - name: "pages"
+    label: "Страницы"
+    files:
+      - label: "Главная (Обо мне)"
+        name: "about"
+        file: "_pages/about.md"
+        fields:
+          - { label: "Заголовок", name: "title", widget: "string" }
+          - { label: "Содержимое", name: "body", widget: "markdown" }
+
+  # ==================
+  # НАСТРОЙКИ САЙТА
+  # ==================
+  - name: "settings"
+    label: "Настройки"
+    files:
+      - label: "Профиль учителя"
+        name: "config"
+        file: "_data/teacher.yml"
+        fields:
+          - { label: "Имя", name: "name", widget: "string" }
+          - { label: "Должность", name: "bio", widget: "string" }
+          - { label: "Школа", name: "employer", widget: "string" }
+          - { label: "Город", name: "location", widget: "string" }
+          - { label: "Email", name: "email", widget: "string", required: false }
+          - { label: "Фото профиля", name: "avatar", widget: "image", required: false }
+          - { label: "Telegram", name: "telegram", widget: "string", required: false, hint: "Ссылка вида https://t.me/username" }
+          - { label: "ВКонтакте", name: "vkontakte", widget: "string", required: false, hint: "Ссылка на профиль или группу" }

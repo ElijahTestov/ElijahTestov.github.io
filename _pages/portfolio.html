@@ -1,0 +1,16 @@
+---
+layout: archive
+title: "Портфолио"
+permalink: /portfolio/
+author_profile: true
+---
+
+{% include base_path %}
+
+{% if site.portfolio.size > 0 %}
+  {% for post in site.portfolio %}
+    {% include archive-single.html %}
+  {% endfor %}
+{% else %}
+  <p>Раздел пополняется. Скоро здесь появятся фотографии школьной жизни и мероприятий.</p>
+{% endif %}

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:academicpages.github.io)",
+      "WebFetch(domain:astredinoviu.tilda.ws)"
+    ]
+  }
+}

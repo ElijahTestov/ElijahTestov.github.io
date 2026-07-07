@@ -1,0 +1,16 @@
+---
+layout: archive
+title: "Методические материалы"
+permalink: /materials/
+author_profile: true
+---
+
+{% include base_path %}
+
+{% if site.materials.size > 0 %}
+  {% for post in site.materials reversed %}
+    {% include archive-single.html %}
+  {% endfor %}
+{% else %}
+  <p>Раздел пополняется. Скоро здесь появятся методические разработки и полезные ресурсы.</p>
+{% endif %}
